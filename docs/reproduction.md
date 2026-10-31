@@ -7,6 +7,7 @@ Two tiers. The first runs from this repository alone; the second needs the froze
 ## Tier 1 — everything that runs from this repository
 
 ```bash
+pip install -r requirements.txt
 bash artifact/scripts/reproduce.sh
 ```
 
@@ -18,7 +19,7 @@ to be offline cannot quietly become online.
 |---|---|---|
 | 0 | `verify_environment.py` — Python version, dependencies, and whether the environment carries a model key | seconds |
 | 1 | Builds a scratch workspace in the layout the frozen scripts expect (see below) | seconds |
-| 2 | `artifact/oracle_audit/run_audit.py` — the defect-class × detector matrix on two targets | **~10 min** |
+| 2 | `artifact/oracle_audit/run_audit.py` — the defect-class × detector matrix on all three targets, six tasks each (the configuration the paper reports); the step fails if the audit reports a blind spot or a false positive | **~10 min** |
 | 3 | The four gates: validity regression, order/cache counterexample, scoring regression | minutes |
 | 4 | `artifact/scripts/build_tables.py` — recomputes the paper's Table 1 and the detector ablations | **a second** |
 

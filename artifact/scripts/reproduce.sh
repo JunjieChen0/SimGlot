@@ -107,11 +107,19 @@ ok "布局就绪（被拷贝的脚本一个字节都没改）"
 
 # ── 2. 预言机完整性审计 ─────────────────────────────────────────────────────
 step "2. 预言机完整性审计（零模型调用，约 10 分钟；用 --fast 可跳过）"
-if ( cd "$SCRATCH/sqj/oracle_audit_kit" && "$PY" run_audit.py --tasks 3 \
-       --targets tau-bench/retail,synthetic/tiny ); then
-  ok "审计完成，产物在 $SCRATCH/sqj/oracle_audit_kit/results/"
+# 用 run_audit.py 的默认参数（三个目标、每目标 6 个任务）——即论文与 README 报告的那一组。
+# 曾用 `--tasks 3 --targets tau-bench/retail,synthetic/tiny` 省时间：retail 上抽到的 3 个任务
+# 构造不出等价写法，CTL-3 整列不适用，C7 被报成盲区，而本脚本仍打印「全部通过」。
+# run_audit.py 遇到盲区/假阳性也返回 0，所以这里读它的汇总行来判定，不只看退出码。
+AUDIT_LOG="$SCRATCH/oracle_audit.log"
+if ( cd "$SCRATCH/sqj/oracle_audit_kit" && "$PY" run_audit.py ) 2>&1 | tee "$AUDIT_LOG"; then
+  if grep -qE "✗ (盲区|假阳性)" "$AUDIT_LOG"; then
+    no "审计跑完，但报出盲区或假阳性（见上面的汇总）——与 README 所述的矩阵不一致"
+  else
+    ok "审计完成：无假阳性、无类别盲区；产物在 $SCRATCH/sqj/oracle_audit_kit/results/"
+  fi
 else
-  no "审计未通过"
+  no "审计未跑完"
 fi
 
 # ── 3. 门禁 ────────────────────────────────────────────────────────────────

@@ -26,6 +26,14 @@ appears in an analysis output, both the pre-fix and post-fix files ship. This is
 archives, and why the paper reports the miss in the detector matrix rather than the cleaner summary
 that would have hidden it.
 
+## Model access channel
+
+All model calls reported in the paper — the v1.0 main matrix, E1, E2, E3 and the translation of
+the airline task instructions — were made through the Alibaba Cloud Bailian (Model Studio) API.
+[`../artifact/configs/models.yaml`](../artifact/configs/models.yaml) also defines a `dmxapi`
+channel. It was configured as a fallback in case the Bailian quota ran out and was not used for any
+reported run. The file is kept byte-identical to the archived original, so the entry remains.
+
 ## The two entries to read first
 
 If you read only two, read the ones where the pre-registered hypothesis was **contradicted**:

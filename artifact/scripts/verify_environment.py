@@ -4,7 +4,7 @@
 检查三件事，任何一件不满足都**明确说出来**，而不是等脚本跑到一半才崩：
 
 1. Python 版本（≥ 3.10；本项目脚本用了 `X | None` 这类标注语法）；
-2. 计算所需的第三方包（numpy / scipy / pandas）；
+2. 计算所需的第三方包（numpy / scipy / pandas / pydantic；见仓库根 `requirements.txt`）；
 3. **模型相关的环境状态**——本项目声称离线可复现，所以这里反过来查：
    若环境里存在密钥，明确提示。
 
@@ -23,7 +23,7 @@ import platform
 import sys
 
 MIN_PY = (3, 10)
-REQUIRED = ["numpy", "scipy", "pandas"]
+REQUIRED = ["numpy", "scipy", "pandas", "pydantic"]   # pydantic：vendored τ-bench 的类型定义
 OPTIONAL = ["statsmodels", "matplotlib"]
 KEY_VARS = ["DASHSCOPE_API_KEY", "DMXAPI_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"]
 
@@ -62,6 +62,7 @@ def main() -> int:
     if missing:
         print(f"\nx missing required packages: {', '.join(missing)}", file=sys.stderr)
         print("  install:  pip install " + " ".join(missing), file=sys.stderr)
+        print("       or:  pip install -r requirements.txt", file=sys.stderr)
         return 1
 
     print("\nok environment satisfies this repository's offline reproduction requirements.")

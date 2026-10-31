@@ -61,10 +61,11 @@ Running on **τ-bench** (retail and airline domains) plus a ground-truth-control
    detects **54 of 57** on the primary denominator, misses exactly one combination on all three
    targets, and four of the eight checks are load-bearing while four are redundant.
 
-3. **A configuration-dependent reliability effect.** Changing the language of the apparatus leaves
-   aggregate success unchanged but moves the rate at which one agent's trajectory degenerates by a
-   factor of two to ten. All three documents the agent reads carry a protective effect and the
-   effects do not add.
+3. **A configuration-dependent reliability effect.** Changing the language of the user simulator
+   leaves aggregate success unresolved but moves the rate at which one agent's trajectory
+   degenerates by a factor of two to ten. Localising the documents the agent reads — its policy,
+   its tool descriptions and its error strings — lowers that rate and raises success (+5 to +10 pp,
+   paper Table 2); all three documents carry the effect, and the effects do not add.
 
 **Main contributions:** oracle integrity auditing for LLM agent benchmarks · fault injection and
 evaluation-reliability analysis · a configuration-dependent reliability study · a reproducible
@@ -83,6 +84,7 @@ bash artifact/scripts/reproduce.sh
 No API key, no network access and no model client are needed for the steps that ship here. The
 oracle-integrity suite makes **zero** model calls.
 
+Dependencies are listed in [`requirements.txt`](requirements.txt) (`pip install -r requirements.txt`).
 `reproduce.sh` runs what can run from this repository alone and says what cannot, rather than
 failing partway through or silently skipping. `--list` shows the plan; `--fast` runs only the
 environment check. Two tiers, and what `exit 0` does and does not mean, are in

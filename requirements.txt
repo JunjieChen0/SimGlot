@@ -1,0 +1,13 @@
+# Offline reproduction (bash artifact/scripts/reproduce.sh). No model client is needed:
+# openai / litellm are deliberately absent, and the harness installs disabled stubs for them.
+#
+# Lower bounds, not pins. Verified on 2026-10-31 with Python 3.13.18, numpy 2.5.3,
+# scipy 1.18.1, pandas 3.0.5, pydantic 2.13.5.
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+pydantic>=2.0        # vendored tau-bench defines its task and action types with pydantic
+
+# Optional: statistical cross-checks and figure regeneration.
+# statsmodels
+# matplotlib
