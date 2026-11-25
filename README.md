@@ -14,7 +14,7 @@ This repository is the artifact for the paper:
 > **When Agent Evaluation Becomes Unreliable: An Empirical Study of Oracle Failures and
 > Configuration-Dependent Measurement in an LLM Agent Benchmark**
 > Junjie Chen, Nanjing University of Science and Technology.
-> Submitted to *Empirical Software Engineering*.
+> Preprint: [arXiv:2610.16067](https://arxiv.org/abs/2610.16067) [cs.SE].
 
 ---
 
@@ -178,7 +178,7 @@ kept in step:
 
 | | |
 |---|---|
-| **`main` → [`paper/manuscript.pdf`](paper/manuscript.pdf)** | the version submitted to *Empirical Software Engineering*, kept current as the manuscript changes |
+| **`main` → [`paper/manuscript.pdf`](paper/manuscript.pdf)** | the current manuscript, kept current as it changes |
 | **release `v1.0.0`** | the frozen artifact snapshot archived on Zenodo; its `paper/` directory holds the manuscript as it stood at freeze time |
 
 The artifact is frozen; the manuscript is not. Updating `paper/` on `main` therefore does not

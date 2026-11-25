@@ -43,10 +43,11 @@ preferred-citation:
   authors:
     - family-names: Chen
       given-names: Junjie
-  journal: "Empirical Software Engineering"
+  journal: "arXiv preprint arXiv:2610.16067"
   year: 2026
-  note: "Under review. The archived data have their own DOI; see the paper's data availability statement."
+  url: "https://arxiv.org/abs/2610.16067"
+  note: "Preprint. The archived data have their own DOI; see the paper's data availability statement."
 # 待作者填写（不得代填）：
 #   · 上面 authors 的 orcid —— 若没有可留空
-#   · preferred-citation 的 doi 与 pages/volume（接收后补）
+#   · preferred-citation 改为正式发表的版本（期刊/会议、doi、pages/volume，录用后补）
 #   （四个冻结归档已存于 10.5281/zenodo.23290703，见上面的 identifiers）
