@@ -37,10 +37,12 @@ when it reports source-verification status.
 
 The code here is **byte-identical** to the code that produced the paper
 ([`manifests/provenance.json`](../manifests/provenance.json) records the hash of each file and where
-it came from). Those scripts resolve their paths relative to the original working tree, so
-`reproduce.sh` reconstructs that layout under `$SIMGLOT_SCRATCH` rather than patching the scripts.
-Adapting the code to a new layout would have been easier and would have broken the one claim that
-matters — that what runs here is what ran then.
+it came from), with one recorded exception: `scoring.py` and `scorer_variants.py` used to resolve
+the alias table at `data/output_aliases.json`, which this layout stores under `configs/`, and now
+try both paths and fail loudly if neither exists. Those scripts resolve their paths relative to the
+original working tree, so `reproduce.sh` reconstructs that layout under `$SIMGLOT_SCRATCH` rather
+than patching the scripts. Adapting the code to a new layout would have been easier and would have
+broken the one claim that matters — that what runs here is what ran then.
 
 Set `SIMGLOT_SCRATCH=/some/dir` to keep the workspace for inspection; otherwise it is removed.
 

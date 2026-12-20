@@ -166,8 +166,13 @@ are deposited at Zenodo — they are **not** in this repository, on purpose
 `manifests/provenance.json` closes the gap between the two: for every code file in this repository it
 records the working-tree path and the archive role it came from, so *"is this the code that produced
 the paper?"* has a checkable answer rather than a reassuring one. The code files here are
-**byte-identical** to their sources; nothing was patched to fit this layout — the layout is adapted
-around them instead, which is what `reproduce.sh` spends its first step doing.
+**byte-identical** to their sources, with one recorded post-freeze correction: `scoring.py` and
+`scorer_variants.py` looked for the alias table at `data/output_aliases.json`, which does not exist
+in this layout, and now fall back to `configs/output_aliases.json` and raise rather than return an
+empty table. It is listed under `corrections` in `manifests/provenance.json` and in
+[docs/deviations.md](docs/deviations.md), and changes no number in the paper. Everything else is
+untouched — the layout is adapted around the code instead, which is what `reproduce.sh` spends its
+first step doing.
 
 ---
 

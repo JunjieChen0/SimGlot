@@ -32,7 +32,11 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence
 from tau_bench.types import RESPOND_ACTION_NAME
 
 ROOT = Path(__file__).resolve().parents[1]
-ALIAS_PATH = ROOT / "data" / "output_aliases.json"
+# 冻结工作树里别名表在 data/ 下；公开仓库的布局把它放在 configs/ 下。
+# 两个位置都找，避免换了布局就把表读成空表。
+_ALIAS_CANDIDATES = (ROOT / "data" / "output_aliases.json",
+                     ROOT / "configs" / "output_aliases.json")
+ALIAS_PATH = next((p for p in _ALIAS_CANDIDATES if p.exists()), _ALIAS_CANDIDATES[-1])
 
 # 无别名的兜底：这些 outputs 本身语言中立（数字/订单号/邮箱），不需要翻译
 _LANG_NEUTRAL = ("0123456789")
@@ -51,10 +55,14 @@ def normalize(text: str) -> str:
 
 
 def load_aliases(path: Optional[Path] = None) -> Dict[str, Dict[str, List[str]]]:
-    """读取预注册的别名表：{task_id: {要求输出的原词: [接受的等价说法, ...]}}。"""
+    """读取预注册的别名表：{task_id: {要求输出的原词: [接受的等价说法, ...]}}。
+
+    找不到文件时明确报错，不返回空表：别名表读空会悄悄改变评分口径，
+    而调用方无从察觉。"""
     p = Path(path) if path else ALIAS_PATH
     if not p.exists():
-        return {}
+        raise FileNotFoundError(
+            f"alias table not found: {p} (looked in {[str(c) for c in _ALIAS_CANDIDATES]})")
     raw = json.loads(p.read_text(encoding="utf-8"))
     return {str(k): v for k, v in raw.get("aliases", {}).items()}
 

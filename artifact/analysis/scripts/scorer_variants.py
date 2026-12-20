@@ -35,7 +35,11 @@ from db_replay import replay_db  # noqa: E402  （D17 修正后的 DB 判定）
 
 TAGS = ["e2_main24", "e2_main"]          # 主矩阵（含 1 格补入的重跑）
 OUT = ROOT / "results" / "scorer_variants.txt"
-ALIAS = ROOT / "data" / "output_aliases.json"
+# 冻结工作树里别名表在 data/ 下；公开仓库的布局把它放在 configs/ 下。
+# 本脚本的 ROOT 是 analysis/，故 configs 位于 ROOT.parent 下。
+_ALIAS_CANDIDATES = (ROOT / "data" / "output_aliases.json",
+                     ROOT.parent / "configs" / "output_aliases.json")
+ALIAS = next((p for p in _ALIAS_CANDIDATES if p.exists()), _ALIAS_CANDIDATES[-1])
 
 AGENTS = ["deepseek-v4.1-flash", "qwen3.7-plus", "qwen3.8-max", "qwen3.8-flash"]
 LABEL = {"deepseek-v4.1-flash": "DeepSeek-V4.1-Flash", "qwen3.7-plus": "Qwen3.7-Plus",
@@ -60,7 +64,7 @@ def ext_hit(required: str, contents: list[str], aliases: list[str]) -> bool:
 
 def load_aliases() -> dict:
     if not ALIAS.exists():
-        return {}
+        raise FileNotFoundError(f"alias table not found: {ALIAS}")
     raw = json.loads(ALIAS.read_text(encoding="utf-8"))
     return {str(k): v for k, v in (raw.get("aliases") or {}).items()}
 

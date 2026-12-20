@@ -44,3 +44,17 @@ If you read only two, read the ones where the pre-registered hypothesis was **co
 2. The detector set is **not** blind-spot-free. The full suite misses one combination on all three
    targets, and the paper says so in §4.1 rather than reporting the class-level summary that conceals
    it.
+
+## Post-freeze correction: alias table path (2026-12-20)
+
+Two scripts in the public repository resolved the pre-registered alias table as
+`data/output_aliases.json` — the path it has in the frozen working tree. In this repository the
+table sits at `artifact/configs/output_aliases.json`, so the lookup missed and `load_aliases()`
+returned an empty map instead of failing. `artifact/harness/scoring.py` and
+`artifact/analysis/scripts/scorer_variants.py` now look under `data/` first and `configs/` second,
+and raise `FileNotFoundError` if neither exists rather than scoring with an empty table.
+
+This is a packaging defect, not a change to any result: the language study that used the alias
+table is not part of the paper submitted to Software Quality Journal. `manifests/provenance.json`
+records the new hashes of the two files under `corrections`; the hashes of the files as archived
+in `v1.0` remain the ones on the `v1.0.0` tag.

@@ -293,8 +293,8 @@
       "repo_path": "artifact/analysis/scripts/scorer_variants.py",
       "source": "simglot/scripts/scorer_variants.py",
       "archive_role": "v1.0",
-      "bytes": 9818,
-      "sha256": "67c5c82cfebcc7142ddb7587f94629f281151d508332f18d9dbfdb862be3c68b"
+      "bytes": 10202,
+      "sha256": "1a033eece718f81ac7e7b96048addd5b4d9bf26743171e1d85fb9022565ba075"
     },
     {
       "repo_path": "artifact/analysis/scripts/repro_scorer_pollution.py",
@@ -734,8 +734,8 @@
       "repo_path": "artifact/harness/scoring.py",
       "source": "simglot/harness/scoring.py",
       "archive_role": "v1.0",
-      "bytes": 7224,
-      "sha256": "40c8a0ef1c6ea9d8191e53014f1838cd7ab509c078b4d106637c5e050bfb9c7b"
+      "bytes": 7786,
+      "sha256": "8917b836e7924b1b7cf7160e11801cedef263abeb3db9d0a2a77577416afe7b0"
     },
     {
       "repo_path": "artifact/harness/user_sim.py",
@@ -1471,6 +1471,17 @@
       "archive_role": "workspaces",
       "bytes": 461617,
       "sha256": "7bf04b3a0ed1c6d73fb29ff5749851a418256fd0e88d6d5a9cf0340f3ca52ec5"
+    }
+  ],
+  "corrections": [
+    {
+      "date": "2026-12-20",
+      "repo_paths": [
+        "artifact/harness/scoring.py",
+        "artifact/analysis/scripts/scorer_variants.py"
+      ],
+      "reason": "alias table path: the frozen working tree kept output_aliases.json under data/, the public repository keeps it under configs/. Both scripts resolved data/output_aliases.json, did not find it, and returned an empty alias map. The lookup now tries data/ then configs/ and raises FileNotFoundError if neither exists. No result in the paper changes; the language study that used the alias table is not part of this manuscript.",
+      "detail": "docs/deviations.md#post-freeze-correction-alias-table-path"
     }
   ]
 }
