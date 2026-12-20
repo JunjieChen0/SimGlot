@@ -2,6 +2,10 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23290600.svg)](https://doi.org/10.5281/zenodo.23290600)
 
+> **Use tag `v1.0.1` or later.** `v1.0.0` has an alias-path bug — the scorer looks for the alias
+> table under `data/` while this layout keeps it under `configs/` — that does not affect the SQJ
+> numbers. See [docs/deviations.md](docs/deviations.md#post-freeze-correction-alias-table-path).
+
 **SimGlot is an empirical study of reliability failures in LLM agent evaluation systems.**
 
 It treats an agent benchmark's evaluation harness — its task suite, its input generator, and above
